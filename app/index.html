@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbung — Household Budget for the Rivera Family</title>
+<meta name="description" content="Lumbung is a household budget site: one family's real November budget, spending by category, bills, and a savings calculator. Works offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">Lumbung <small>household budget</small></a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#/" data-route="">Dashboard</a>
+      <a href="#/transactions" data-route="transactions">Transactions</a>
+      <a href="#/budget" data-route="budget">Budget</a>
+      <a href="#/bills" data-route="bills">Bills</a>
+      <a href="#/calculator" data-route="calculator">Calculator</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<footer>
+  <div class="wrap">
+    Lumbung — a household budget for the Rivera family, Austin, Texas.
+    Figures are the family's November 2026 example month: $6,400 take-home
+    pay, $4,812 spent, $1,530 saved, $58 left over. Your entries are saved
+    only in this browser (local storage) — nothing leaves your device.
+  </div>
+</footer>
+<noscript><p style="padding:1rem">Lumbung needs JavaScript to add up your budget. The figures above are still readable without it.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

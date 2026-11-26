@@ -1,0 +1,172 @@
+/* Lumbung — one stylesheet, one job: the whole look of the site.
+   Palette: cream paper, deep green, terracotta. System fonts only, so the
+   site needs no network at all. Layout is a single column on phones and a
+   two-column grid on wide screens. */
+
+:root {
+  --paper: #faf6ef;
+  --card: #ffffff;
+  --ink: #22312a;
+  --soft: #5c6b62;
+  --line: #e3dccf;
+  --green: #1e4d3b;
+  --green-soft: #e6efe9;
+  --terra: #c96f3f;
+  --terra-soft: #fbeee5;
+  --gold: #b98a2f;
+  --red: #b3402f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--green);
+  line-height: 1.2;
+}
+
+h1 { font-size: 1.9rem; margin: 0 0 0.3rem; }
+h2 { font-size: 1.35rem; margin: 1.6rem 0 0.6rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+
+p { margin: 0.3rem 0 0.8rem; }
+.lede { color: var(--soft); font-size: 1.05rem; max-width: 62ch; }
+
+a { color: var(--green); }
+
+.topbar {
+  background: var(--green);
+  color: #fff;
+  padding: 0.9rem 1rem;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.brand { color: #fff; font-size: 1.5rem; text-decoration: none; }
+.brand small { font-family: inherit; font-size: 0.85rem; opacity: 0.85; }
+nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+nav a {
+  color: #dcebe1;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.2rem 0.1rem;
+  border-bottom: 2px solid transparent;
+}
+nav a.active { color: #fff; border-bottom-color: var(--terra); }
+nav a:hover { color: #fff; }
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(4, 1fr); } }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+.card .k { font-size: 0.82rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.card .v { font-family: Georgia, serif; font-size: 1.55rem; color: var(--green); margin-top: 0.15rem; }
+.card .s { font-size: 0.85rem; color: var(--soft); }
+.card.good .v { color: var(--green); }
+.card.warn .v { color: var(--terra); }
+
+.grid2 { display: grid; gap: 0.8rem; }
+@media (min-width: 820px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 0.8rem 0;
+}
+.panel h2 { margin-top: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--green); }
+.over { color: var(--red); font-weight: 700; }
+.under { color: var(--green); font-weight: 700; }
+
+.bar-row { display: grid; grid-template-columns: 7rem 1fr 6.8rem; gap: 0.6rem; align-items: center; margin: 0.45rem 0; font-size: 0.92rem; }
+.bar-track { background: #eee7d8; border-radius: 999px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--green); }
+.bar-fill.over { background: var(--terra); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: baseline; }
+
+form.add, form.calc { display: grid; gap: 0.6rem; }
+@media (min-width: 640px) { form.add { grid-template-columns: 1fr 1fr; } form.add .wide { grid-column: 1 / -1; } }
+label { font-size: 0.88rem; font-weight: 600; color: var(--soft); display: block; margin-bottom: 0.2rem; }
+input, select {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid #c9c2b2;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+}
+button.secondary { background: #fff; color: var(--green); border: 1.5px solid var(--green); }
+button.danger { background: #fff; color: var(--red); border: 1.5px solid var(--red); padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+button.small { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+button:hover { opacity: 0.9; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: end; margin: 0.8rem 0; }
+.filters > div { min-width: 10rem; }
+
+.bill { display: flex; gap: 0.8rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.bill:last-child { border-bottom: 0; }
+.bill .when { min-width: 4.2rem; font-weight: 700; color: var(--green); }
+.bill .what { flex: 1; }
+.bill .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pill { font-size: 0.78rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.pill.paid { background: var(--green-soft); color: var(--green); }
+.pill.due { background: var(--terra-soft); color: var(--terra); }
+
+.tip { border-left: 4px solid var(--terra); padding: 0.2rem 0 0.2rem 0.9rem; margin: 0.9rem 0; }
+.tip h3 { margin-bottom: 0.2rem; }
+
+.progress { background: #eee7d8; border-radius: 999px; height: 14px; overflow: hidden; }
+.progress > div { height: 100%; background: var(--green); }
+.result { background: var(--green-soft); border-radius: var(--radius); padding: 0.9rem 1rem; margin-top: 0.8rem; }
+.result .big { font-family: Georgia, serif; font-size: 1.5rem; color: var(--green); }
+
+footer { border-top: 1px solid var(--line); padding: 1.2rem 1rem; color: var(--soft); font-size: 0.88rem; }
+footer .wrap { padding: 0; }
+.muted { color: var(--soft); font-size: 0.9rem; }
